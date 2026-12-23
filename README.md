@@ -4,4 +4,4 @@ Deciding meeting time across time zones can be a [challenging task](https://ande
 
 This colorful tool will help you understand and visualize many of these uncertainties.
 
-The official [*NNM Meeting time across time zones*](https://anders.nemonisimors.com/projects/meetingTime/) tool.
+The official [_NNM Meeting time across time zones_](https://anders.nemonisimors.com/projects/meetingTime/) tool.

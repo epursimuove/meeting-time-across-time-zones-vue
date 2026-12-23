@@ -1,71 +1,79 @@
 <template>
+    <header>
+        <div>
+            <a href="./">
+                <img
+                    :src="favicon"
+                    alt="Favicon for NNM Meeting time across time zones"
+                    width="32"
+                    height="32"
+                />
+            </a>
+        </div>
 
-  <header>
-    <div>
-      <a href="./">
-        <img :src="favicon" alt="Favicon for NNM Meeting time across time zones" width="32" height="32" />
-      </a>
-    </div>
+        NNM Meeting time across time zones
+        <small
+            ><var>{{ appVersion }}</var></small
+        >
+    </header>
 
-    NNM Meeting time across time zones
-    <small><var>{{ appVersion }}</var></small>
-  </header>
+    <Configuration
+        v-model:allTimeZones="allTimeZones"
+        v-model:localTimeZoneIdentifier="localTimeZoneIdentifier"
+        v-model:additionalTimeZoneIdentifiers="additionalTimeZoneIdentifiers"
+        v-model:currentLocalDate="localDate"
+        v-model:includeUtc="includeUtc"
+    />
 
-  <Configuration v-model:allTimeZones="allTimeZones"
-                 v-model:localTimeZoneIdentifier="localTimeZoneIdentifier"
-                 v-model:additionalTimeZoneIdentifiers="additionalTimeZoneIdentifiers"
-                 v-model:currentLocalDate="localDate"
-                 v-model:includeUtc="includeUtc"
-  />
+    <!--  {{ now.toISO() }}-->
+    <!--  {{ startTime.toISO() }}-->
 
-<!--  {{ now.toISO() }}-->
-<!--  {{ startTime.toISO() }}-->
+    <h1>Meeting time across {{ actualTimeZones.length }} time zones</h1>
 
-  <h1>Meeting time across {{ actualTimeZones.length }} time zones</h1>
+    <p>
+        <a :href="convenienceLink"> Convenience link </a>
+    </p>
 
-  <p>
-    <a :href="convenienceLink">
-      Convenience link
-    </a>
-  </p>
+    <Table
+        :timeZones="actualTimeZones"
+        :currentLocalDate="localDate"
+        :currentLocalTimeZoneIdentifier="localTimeZoneIdentifier"
+        :startTime="startTime"
+        @hovered-column="handleHoveredColumn"
+        @locked-column="handleLockedColumn"
+    />
 
-  <Table :timeZones="actualTimeZones"
-         :currentLocalDate="localDate"
-         :currentLocalTimeZoneIdentifier="localTimeZoneIdentifier"
-         :startTime="startTime"
-         @hovered-column="handleHoveredColumn"
-  />
-  
-  <InformationBar
-      :time-zones="actualTimeZones"
-      :startTime="startTime"
-      :columnIndex="hoveredColumnIndex"
-  />
+    <InformationBar
+        :time-zones="actualTimeZones"
+        :startTime="startTime"
+        :columnIndex="hoveredColumnIndex"
+    />
 
-  <Summary :timeZones="actualTimeZones"
-           :currentLocalTimeZoneIdentifier="localTimeZoneIdentifier"
-           :startTime="startTime"
-           :columnIndex="hoveredColumnIndex"
-  />
+    <Summary
+        :timeZones="actualTimeZones"
+        :currentLocalTimeZoneIdentifier="localTimeZoneIdentifier"
+        :startTime="startTime"
+        :columnIndex="hoveredColumnIndex"
+        :lockedColumnIndex="lockedColumnIndex"
+    />
 
-  <Documentation/>
+    <Documentation />
 
-  <Footer/>
-
+    <Footer />
 </template>
 
 <script setup>
 import Table from "./Table.vue";
-import {DateTime, Settings} from "luxon";
-import {computed, onMounted, ref, watch} from "vue";
+import { DateTime, Settings } from "luxon";
+import { computed, onMounted, ref, watch } from "vue";
 import Footer from "./Footer.vue";
 import Summary from "./Summary.vue";
 import Documentation from "./Documentation.vue";
 import Configuration from "./Configuration.vue";
-import {appVersion} from "../util.js";
+import { appVersion } from "../util.js";
 import {
-  timeZoneAreaLocationIdentifiers,
-  exampleSubsetOfTimeZoneAreaLocationIdentifiers
+    timeZoneAreaLocationIdentifiers,
+    exampleSubsetOfTimeZoneAreaLocationIdentifiers,
 } from "../timeZones.js";
 import favicon from "/favicon-meeting-time.svg";
 import InformationBar from "./InformationBar.vue";
@@ -74,28 +82,27 @@ Settings.defaultLocale = "en-GB";
 
 const useManyTimeZones = true;
 
-const wrapWithId = id => {
-  return {
-    id: id
-  };
+const wrapWithId = (id) => {
+    return {
+        id: id,
+    };
 };
 
-const timeZones = useManyTimeZones ?
-    timeZoneAreaLocationIdentifiers.map(wrapWithId) :
-    exampleSubsetOfTimeZoneAreaLocationIdentifiers.map(wrapWithId);
+const timeZones = useManyTimeZones
+    ? timeZoneAreaLocationIdentifiers.map(wrapWithId)
+    : exampleSubsetOfTimeZoneAreaLocationIdentifiers.map(wrapWithId);
 
 const defaultTimeZones = [
-  "UTC",
-  "Europe/London",
-  "Europe/Helsinki",
-  "America/New_York",
-  "America/Los_Angeles",
-  "Asia/Tokyo",
-  "Australia/Perth",
+    "UTC",
+    "Europe/London",
+    "Europe/Helsinki",
+    "America/New_York",
+    "America/Los_Angeles",
+    "Asia/Tokyo",
+    "Australia/Perth",
 ];
 
-const now = DateTime.now()
-    .plus({days: 1})
+const now = DateTime.now().plus({ days: 1 });
 // .setZone(localTimeZoneIdentifier.value);
 // const startTime = now.startOf("day");
 
@@ -104,27 +111,37 @@ const additionalTimeZoneIdentifiers = ref([]);
 const localDate = ref(now.toISODate());
 const includeUtc = ref(true);
 
-const startTime = computed(() => DateTime
-    .fromISO(localDate.value, {zone: localTimeZoneIdentifier.value})
-    .startOf("day"));
+const startTime = computed(() =>
+    DateTime.fromISO(localDate.value, { zone: localTimeZoneIdentifier.value }).startOf("day"),
+);
 
-const allTimeZones = computed(() => timeZones
-    // .filter(({id}) => Math.random() > 0.5 || id === "UTC" || id === localTimeZoneIdentifier.value)
-    .map(enhance)
-    .sort(compareAlphabetically));
+const allTimeZones = computed(() =>
+    timeZones
+        // .filter(({id}) => Math.random() > 0.5 || id === "UTC" || id === localTimeZoneIdentifier.value)
+        .map(enhance)
+        .sort(compareAlphabetically),
+);
 
 // const allTimeZonesTest = ref([]);
 
-const actualTimeZones = computed(() => allTimeZones.value
-    .filter(({id}) => (additionalTimeZoneIdentifiers.value.includes(id) && id !== "UTC") || /*localTimeZoneIdentifier.value === id ||*/ (includeUtc.value && id === "UTC"))
-    .sort(compareOffset)
-    .reverse());
+const actualTimeZones = computed(() =>
+    allTimeZones.value
+        .filter(
+            ({ id }) =>
+                (additionalTimeZoneIdentifiers.value.includes(id) && id !== "UTC") ||
+                /*localTimeZoneIdentifier.value === id ||*/ (includeUtc.value && id === "UTC"),
+        )
+        .sort(compareOffset)
+        .reverse(),
+);
 
 // TODO LIGGER I CONFIGURATION TABORT
 // const allTimeZonesExceptUtc = computed(() => allTimeZones.value
 //     .filter(({id}) => id !== "UTC"));
 
 const hoveredColumnIndex = ref(0);
+
+const lockedColumnIndex = ref(null);
 
 // function updateAllTimeZones(allTimeZones) {
 //   console.log('TESTAR allTimeZones', allTimeZones);
@@ -136,125 +153,123 @@ const hoveredColumnIndex = ref(0);
 // }
 
 watch(localTimeZoneIdentifier, (newLocalTimeZoneIdentifier) => {
-  if (!additionalTimeZoneIdentifiers.value.includes(newLocalTimeZoneIdentifier)) {
-    additionalTimeZoneIdentifiers.value.push(newLocalTimeZoneIdentifier);
-  }
+    if (!additionalTimeZoneIdentifiers.value.includes(newLocalTimeZoneIdentifier)) {
+        additionalTimeZoneIdentifiers.value.push(newLocalTimeZoneIdentifier);
+    }
 });
 
 const convenienceLink = computed(() => {
-  const url = location.origin + location.pathname;
-  const tzLocal = `tzLocal=${localTimeZoneIdentifier.value}`;
-  const tz = additionalTimeZoneIdentifiers.value.map(tzId => `tz=${tzId}`);
+    const url = location.origin + location.pathname;
+    const tzLocal = `tzLocal=${localTimeZoneIdentifier.value}`;
+    const tz = additionalTimeZoneIdentifiers.value.map((tzId) => `tz=${tzId}`);
 
-  const queryParameters = includeUtc.value ?
-      `?${[tzLocal, ...tz].join("&")}` :
-      `?${["includeUtc=false", tzLocal, ...tz].join("&")}`;
+    const queryParameters = includeUtc.value
+        ? `?${[tzLocal, ...tz].join("&")}`
+        : `?${["includeUtc=false", tzLocal, ...tz].join("&")}`;
 
-  return `${url}${queryParameters}`;
+    return `${url}${queryParameters}`;
 });
 
-const getQueryParameters = location => {
-  const queryParameters = new URL(location).searchParams;
-  const localTimeZone = queryParameters.get("tzLocal");
-  const tzIdentifiers = queryParameters.getAll("tz");
-  const includeUtcQueryParam = queryParameters.get("includeUtc");
+const getQueryParameters = (location) => {
+    const queryParameters = new URL(location).searchParams;
+    const localTimeZone = queryParameters.get("tzLocal");
+    const tzIdentifiers = queryParameters.getAll("tz");
+    const includeUtcQueryParam = queryParameters.get("includeUtc");
 
-  return {
-    tzLocal: localTimeZone,
-    tz: tzIdentifiers,
-    includeUtc: includeUtcQueryParam,
-  };
+    return {
+        tzLocal: localTimeZone,
+        tz: tzIdentifiers,
+        includeUtc: includeUtcQueryParam,
+    };
 };
 
 onMounted(() => {
-  // console.log('onMounted');
+    // console.log('onMounted');
 
-  const queryParameters = getQueryParameters(location);
+    const queryParameters = getQueryParameters(location);
 
-  const localTimeZoneIdentifierFromUser = queryParameters.tzLocal;
-  const additionalTimeZoneIdentifiersFromUser = queryParameters.tz;
-  const includeUtcFromUser = queryParameters.includeUtc;
+    const localTimeZoneIdentifierFromUser = queryParameters.tzLocal;
+    const additionalTimeZoneIdentifiersFromUser = queryParameters.tz;
+    const includeUtcFromUser = queryParameters.includeUtc;
 
-  if (localTimeZoneIdentifierFromUser) {
-    localTimeZoneIdentifier.value = localTimeZoneIdentifierFromUser;
-  } else {
-    localTimeZoneIdentifier.value = now.zoneName;
-  }
+    if (localTimeZoneIdentifierFromUser) {
+        localTimeZoneIdentifier.value = localTimeZoneIdentifierFromUser;
+    } else {
+        localTimeZoneIdentifier.value = now.zoneName;
+    }
 
-  if (additionalTimeZoneIdentifiersFromUser.length > 0) {
-    additionalTimeZoneIdentifiers.value = additionalTimeZoneIdentifiersFromUser;
-  } else {
-    additionalTimeZoneIdentifiers.value = [...defaultTimeZones, now.zoneName];
-  }
-  
-  if (includeUtcFromUser && includeUtcFromUser === "false") {
-    includeUtc.value = false;
-  }
-})
+    if (additionalTimeZoneIdentifiersFromUser.length > 0) {
+        additionalTimeZoneIdentifiers.value = additionalTimeZoneIdentifiersFromUser;
+    } else {
+        additionalTimeZoneIdentifiers.value = [...defaultTimeZones, now.zoneName];
+    }
 
-const prettifyTimeZoneIdentifier = timeZoneIdentifier => {
-  if (timeZoneIdentifier.includes("/")) {
-    const parts = timeZoneIdentifier.split("/");
-    const prettified = parts[parts.length - 1].replaceAll("_", " ");
-    return prettified;
-  }
-  return timeZoneIdentifier;
+    if (includeUtcFromUser && includeUtcFromUser === "false") {
+        includeUtc.value = false;
+    }
+});
+
+const prettifyTimeZoneIdentifier = (timeZoneIdentifier) => {
+    if (timeZoneIdentifier.includes("/")) {
+        const parts = timeZoneIdentifier.split("/");
+        const prettified = parts[parts.length - 1].replaceAll("_", " ");
+        return prettified;
+    }
+    return timeZoneIdentifier;
 };
 
-
-const enhance = ({id}) => {
-  return {
-    id,
-    prettyId: prettifyTimeZoneIdentifier(id),
-    startTimeForCurrentTimeZone: startTime.value.setZone(id)
-  };
+const enhance = ({ id }) => {
+    return {
+        id,
+        prettyId: prettifyTimeZoneIdentifier(id),
+        startTimeForCurrentTimeZone: startTime.value.setZone(id),
+    };
 };
 
 const compareOffset = (a, b) => {
-  const offsetA = a.startTimeForCurrentTimeZone.offset;
-  const offsetB = b.startTimeForCurrentTimeZone.offset;
-  return offsetA - offsetB;
+    const offsetA = a.startTimeForCurrentTimeZone.offset;
+    const offsetB = b.startTimeForCurrentTimeZone.offset;
+    return offsetA - offsetB;
 };
 
 const compareAlphabetically = (a, b) => {
-  const prettyIdA = a.prettyId;
-  const prettyIdB = b.prettyId;
-  if (prettyIdA < prettyIdB) {
-    return -1;
-  }
-  if (prettyIdA > prettyIdB) {
-    return 1;
-  }
-  return 0;
+    const prettyIdA = a.prettyId;
+    const prettyIdB = b.prettyId;
+    if (prettyIdA < prettyIdB) {
+        return -1;
+    }
+    if (prettyIdA > prettyIdB) {
+        return 1;
+    }
+    return 0;
 };
 
 function handleHoveredColumn(columnIndex) {
-  hoveredColumnIndex.value = columnIndex;
+    hoveredColumnIndex.value = columnIndex;
 }
 
-
+function handleLockedColumn(columnIndex) {
+    lockedColumnIndex.value = columnIndex;
+}
 </script>
 
 <style scoped>
-
 header {
-  /*background-color: black;*/
-  /*color: darkorange;*/
-  /*padding: 0.3em;*/
-  margin-top: 1rem;
-  font-size: 1.2em;
-  font-weight: bold;
+    /*background-color: black;*/
+    /*color: darkorange;*/
+    /*padding: 0.3em;*/
+    margin-top: 1rem;
+    font-size: 1.2em;
+    font-weight: bold;
 }
 
 small {
-  color: gray;
+    color: gray;
 }
 
 @media screen and (min-width: 800px) {
-  header {
-    font-size: 2.2em;
-  }
+    header {
+        font-size: 2.2em;
+    }
 }
-
-
 </style>

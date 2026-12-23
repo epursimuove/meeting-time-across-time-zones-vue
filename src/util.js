@@ -1,6 +1,6 @@
 export const appVersion = __APP_VERSION__;
 // export const appName = __APP_NAME__;
-export const releaseDate = "2026-05-10";
+export const releaseDate = "2026-12-23";
 
 const convenienceSlots = {
     red: [21, 22, 23, 0, 1, 2, 3, 4, 5, 6],
@@ -9,7 +9,7 @@ const convenienceSlots = {
     yellowWeekend: [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
 };
 
-export const getConvenienceIndicator = hourOfDayDateTime => {
+export const getConvenienceIndicator = (hourOfDayDateTime) => {
     let cssClass;
 
     const hourOfDay = hourOfDayDateTime.hour;
@@ -32,40 +32,38 @@ export const getConvenienceIndicator = hourOfDayDateTime => {
     return cssClass;
 };
 
-export const getConvenienceIndicatorsForTimeZones =
-    (timeZones, startTime, startTimeOffset) => {
-
-        return timeZones
-            .map(timeZone => getConvenienceIndicator(startTime.plus({hours: startTimeOffset}).setZone(timeZone.id)));
-    };
+export const getConvenienceIndicatorsForTimeZones = (timeZones, startTime, startTimeOffset) => {
+    return timeZones.map((timeZone) =>
+        getConvenienceIndicator(startTime.plus({ hours: startTimeOffset }).setZone(timeZone.id)),
+    );
+};
 
 export const assembleConvenienceIndicators = (convenienceIndicators) => {
-
     const counts = {
         good: 0,
         okay: 0,
         bad: 0,
         "really-bad": 0,
-    }
+    };
 
-    convenienceIndicators.forEach(convenienceLevel => counts[convenienceLevel]++);
+    convenienceIndicators.forEach((convenienceLevel) => counts[convenienceLevel]++);
 
     return [
         {
             css: "good",
-            count: counts.good
+            count: counts.good,
         },
         {
             css: "okay",
-            count: counts.okay
+            count: counts.okay,
         },
         {
             css: "bad",
-            count: counts.bad
+            count: counts.bad,
         },
         {
             css: "really-bad",
-            count: counts["really-bad"]
+            count: counts["really-bad"],
         },
     ];
 };
