@@ -22,6 +22,7 @@
         v-model:localTimeZoneIdentifier="localTimeZoneIdentifier"
         v-model:additionalTimeZoneIdentifiers="additionalTimeZoneIdentifiers"
         v-model:currentLocalDate="localDate"
+        v-model:startMinute="startMinute"
         v-model:includeUtc="includeUtc"
     />
 
@@ -109,10 +110,13 @@ const now = DateTime.now().plus({ days: 1 });
 const localTimeZoneIdentifier = ref(null);
 const additionalTimeZoneIdentifiers = ref([]);
 const localDate = ref(now.toISODate());
+const startMinute = ref(0);
 const includeUtc = ref(true);
 
 const startTime = computed(() =>
-    DateTime.fromISO(localDate.value, { zone: localTimeZoneIdentifier.value }).startOf("day"),
+    DateTime.fromISO(localDate.value, { zone: localTimeZoneIdentifier.value })
+        .startOf("day")
+        .plus({ minutes: startMinute.value }),
 );
 
 const allTimeZones = computed(() =>

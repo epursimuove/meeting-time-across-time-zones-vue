@@ -52,6 +52,24 @@
         zone.
     </p>
 
+    <h2>Start minute</h2>
+
+    <p>
+        The <em>Start minute</em> input field allows you to set the start minute for all 24 hourly
+        slots. The default value is <code>0</code>, which means that the slots will be on the hour.
+        If you set the value to <code>30</code>, the slots will be at half past the hour, and so
+        forth.
+    </p>
+
+    <p>
+        The <em>Start minute</em> is calculated relative to the selected <em>Local time zone</em>.
+        For example, if you select the local time zone <code>Europe/Stockholm</code> and set the
+        start minute to <code>30</code>, the slots will be at half past the hour in Stockholm time.
+        The other time zones will be calculated accordingly, which may result in some time zones
+        having slots at 15 or 45 minutes past the hour, depending on their offset from Stockholm
+        time.
+    </p>
+
     <h2>Colors</h2>
 
     <p>Different background colors are used to indicate the different (local) time slots:</p>
@@ -152,11 +170,27 @@
     <h2>Copy buttons</h2>
 
     <p>
+        There are two buttons that will copy the selected time slot in different formats into your
+        clipboard.
+    </p>
+
+    <p>
+        The copy buttons are enabled when a time slot is selected/locked. The copy buttons will be
+        disabled when no time slot is selected. You can unlock a time slot by clicking on the
+        selected column again (which enables dynamic updates from hovering), or by clicking on
+        another column.
+    </p>
+
+    <h3>Copy UTC time</h3>
+
+    <p>
         The <em>Copy UTC time</em> button allows you to copy the UTC time for the selected slot. For
         example:
     </p>
 
     <pre>2027-01-14T10:00Z</pre>
+
+    <h3>Copy Markdown</h3>
 
     <p>
         The <em>Copy Markdown</em> button allows you to copy the selected slot in Markdown format,
@@ -179,13 +213,6 @@
 | New York    | Thu 14 Jan 05:00 | -05:00     |
 | Los Angeles | Thu 14 Jan 02:00 | -08:00     |
     </pre>
-
-    <p>
-        The copy buttons are enabled when a time slot is selected/locked. The copy buttons will be
-        disabled when no time slot is selected. You can unlock a time slot by clicking on the
-        selected column again (which enables dynamic updates from hovering), or by clicking on
-        another column.
-    </p>
 
     <h2>Daylight saving time</h2>
 

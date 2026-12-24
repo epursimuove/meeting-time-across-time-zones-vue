@@ -34,7 +34,7 @@
                 {{ hourOfDayInTimeZoneDateTime.hour }}
 
                 <sup v-if="diffMinutePart !== 0" class="offset-special">
-                    {{ diffMinutePart }}
+                    {{ String(diffMinutePart).padStart(2, "0") }}
                 </sup>
             </div>
         </div>
@@ -74,7 +74,7 @@ const dateInfo = computed(() => {
         : null;
 });
 
-const diffMinutePart = computed(() => {
+const diffMinutePartOLD = computed(() => {
     // Yes, this is complex, thanks to the areas using 30 and 45 minutes offsets.
 
     const localTimeZoneOffset = props.startTime.offset;
@@ -99,12 +99,18 @@ const diffMinutePart = computed(() => {
     // const offsetMinutePart = offset;
     return diffMinutePart;
 });
+
+const diffMinutePart = computed(() => {
+    const localMinuteOffset = props.startTime.offset % 60;
+    const cellMinuteOffset = hourOfDayInTimeZoneDateTime.value.offset % 60;
+
+    const minute = props.startTime.minute + cellMinuteOffset - localMinuteOffset;
+
+    return ((minute % 60) + 60) % 60;
+});
 </script>
 
 <style scoped>
-.table-cell {
-}
-
 .table-cell-content {
     height: 5.2em;
     display: flex;
