@@ -8,7 +8,11 @@
             <!--      {{ currentLocalTimeZoneIdentifier }}-->
         </p>
 
-        <div class="decision-table">
+        <div
+            class="decision-table"
+            :class="{ 'has-horizontal-scroll': hasHorizontalScroll }"
+            @scroll.passive="handleDecisionTableScroll"
+        >
             <table>
                 <tbody>
                     <tr
@@ -72,6 +76,12 @@ const hovering = ref(buildMap(props.timeZones));
 // const hovering = computed(() => buildMap(props.timeZones));
 
 const lockedColumnIndex = ref(null);
+
+const hasHorizontalScroll = ref(false);
+
+function handleDecisionTableScroll(event) {
+    hasHorizontalScroll.value = event.currentTarget.scrollLeft > 0;
+}
 
 watch(
     () => props.timeZones,
@@ -148,6 +158,13 @@ const setHoveringValuesForColumn = (column, value) => {
 
 .decision-table {
     overflow-x: auto;
+    --row-number-column-width: 2rem;
+}
+
+.decision-table.has-horizontal-scroll :deep(.table-header) {
+    box-shadow:
+        inset -2px 0 rgba(0, 0, 0, 0.25),
+        3px 0 5px -3px rgba(0, 0, 0, 0.4);
 }
 
 .current-local-date-info {
@@ -156,9 +173,35 @@ const setHoveringValuesForColumn = (column, value) => {
 }
 
 .row-number {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    width: var(--row-number-column-width);
+    min-width: var(--row-number-column-width);
+    max-width: var(--row-number-column-width);
+    box-sizing: border-box;
+    padding: 0 0.25rem;
+    text-align: center;
     color: #aaa;
     font-size: 0.8em;
-    padding-left: 1em;
+    background-color: white;
+}
+
+:deep(.table-header) {
+    position: sticky;
+    left: var(--row-number-column-width);
+    z-index: 2;
+    background-color: white;
+}
+
+:deep(.utc-time-zone .row-number),
+:deep(.utc-time-zone .table-header) {
+    background-color: var(--utc-time-zone-sticky-background);
+}
+
+:deep(.current-local-time-zone .row-number),
+:deep(.current-local-time-zone .table-header) {
+    background-color: var(--current-local-time-zone-sticky-background);
 }
 
 @media screen and (min-width: 700px) {
