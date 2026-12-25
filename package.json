@@ -1,23 +1,23 @@
 {
-  "name": "meeting-time-across-time-zones-vue",
-  "version": "1.7.0",
-  "author": {
-    "name": "Anders Gustafson",
-    "url": "https://anders.nemonisimors.com"
-  },
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "serve": "vite preview"
-  },
-  "dependencies": {
-    "luxon": "^3.7.2",
-    "vue": "^3.5.34"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.6",
-    "@vue/compiler-sfc": "^3.5.34",
-    "vite": "^8.0.11"
-  }
+    "name": "meeting-time-across-time-zones-vue",
+    "version": "1.7.0",
+    "author": {
+        "name": "Anders Gustafson",
+        "url": "https://anders.nemonisimors.com"
+    },
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "serve": "vite preview"
+    },
+    "dependencies": {
+        "luxon": "^3.7.2",
+        "vue": "^3.5.34"
+    },
+    "devDependencies": {
+        "@vitejs/plugin-vue": "^6.0.6",
+        "@vue/compiler-sfc": "^3.5.34",
+        "vite": "^8.0.11"
+    }
 }

@@ -34,7 +34,7 @@
                 {{ hourOfDayInTimeZoneDateTime.hour }}
 
                 <sup v-if="diffMinutePart !== 0" class="offset-special">
-                    {{ String(diffMinutePart).padStart(2, "0") }}
+                    {{ padWithZero(diffMinutePart) }}
                 </sup>
             </div>
         </div>
@@ -43,7 +43,7 @@
 
 <script setup>
 import { computed } from "vue";
-import { getConvenienceIndicator } from "../util";
+import { getConvenienceIndicator, padWithZero } from "../util";
 import { DateTime } from "luxon";
 
 const props = defineProps({

@@ -9,9 +9,19 @@
                 :value="localTimeZoneIdentifier"
                 @input="emit('update:localTimeZoneIdentifier', $event.target.value)"
             >
-                <option v-for="{ id, prettyId } in allTimeZones" :key="id" :value="id">
-                    {{ prettyId }}
+                <option v-if="utcTimeZone" :value="utcTimeZone.id">
+                    {{ utcTimeZone.prettyId }}
                 </option>
+
+                <optgroup v-for="group in timeZoneGroups" :key="group.region" :label="group.region">
+                    <option
+                        v-for="timeZone in group.timeZones"
+                        :key="timeZone.id"
+                        :value="timeZone.id"
+                    >
+                        {{ timeZone.optionLabel }}
+                    </option>
+                </optgroup>
             </select>
         </div>
 
@@ -23,9 +33,15 @@
                 size="1"
                 v-model="additionalTimeZoneIdentifiersWrapper"
             >
-                <option v-for="{ id, prettyId } in allTimeZonesExceptUtc" :key="id" :value="id">
-                    {{ prettyId }}
-                </option>
+                <optgroup v-for="group in timeZoneGroups" :key="group.region" :label="group.region">
+                    <option
+                        v-for="timeZone in group.timeZones"
+                        :key="timeZone.id"
+                        :value="timeZone.id"
+                    >
+                        {{ timeZone.optionLabel }}
+                    </option>
+                </optgroup>
             </select>
         </div>
 
@@ -77,6 +93,30 @@ const emit = defineEmits([
 ]);
 
 const allTimeZonesExceptUtc = computed(() => props.allTimeZones.filter(({ id }) => id !== "UTC"));
+
+const groupTimeZones = (timeZones) => {
+    const groupsByRegion = new Map();
+
+    timeZones.forEach((timeZone) => {
+        const [region, ...locationParts] = timeZone.id.split("/");
+        const optionLabel = locationParts.map((part) => part.replaceAll("_", " ")).join(" - ");
+
+        const group = groupsByRegion.get(region) ?? [];
+        group.push({ ...timeZone, optionLabel });
+        groupsByRegion.set(region, group);
+    });
+
+    return [...groupsByRegion.entries()]
+        .sort(([regionA], [regionB]) => regionA.localeCompare(regionB))
+        .map(([region, zones]) => ({
+            region,
+            timeZones: zones.sort((a, b) => a.optionLabel.localeCompare(b.optionLabel)),
+        }));
+};
+
+const timeZoneGroups = computed(() => groupTimeZones(allTimeZonesExceptUtc.value));
+
+const utcTimeZone = computed(() => props.allTimeZones.find(({ id }) => id === "UTC"));
 
 const additionalTimeZoneIdentifiersWrapper = computed({
     get: () => props.additionalTimeZoneIdentifiers,
