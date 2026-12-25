@@ -354,7 +354,7 @@
     <h3>Changelog</h3>
 
     <ul>
-        <li>Version <var>1.7.0</var>, released 2026-12-23.</li>
+        <li>Version <var>1.7.0</var>, released 2026-12-25.</li>
         <li>Version <var>1.6.3</var>, released 2026-05-10.</li>
         <li>Version <var>1.6.2</var>, released 2025-11-23.</li>
         <li>Version <var>1.6.1</var>, released 2025-08-20.</li>
