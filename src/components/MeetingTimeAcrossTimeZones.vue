@@ -58,7 +58,10 @@
         :lockedColumnIndex="lockedColumnIndex"
     />
 
-    <Documentation />
+    <details class="documentation-block">
+        <summary>Documentation</summary>
+        <Documentation />
+    </details>
 
     <Footer />
 </template>
@@ -269,6 +272,26 @@ header {
 
 small {
     color: gray;
+}
+
+.documentation-block {
+    margin-top: 2rem;
+
+    & > summary {
+        cursor: pointer;
+        font-size: 1.1em;
+        font-weight: bold;
+        margin-top: 1.5em;
+
+        &:focus-visible {
+            outline: 3px solid rgba(37, 99, 235, 0.35);
+            outline-offset: 3px;
+        }
+    }
+
+    &[open] > summary {
+        margin-bottom: 1rem;
+    }
 }
 
 @media screen and (min-width: 800px) {

@@ -1,5 +1,5 @@
 <template>
-    <h1>Documentation</h1>
+    <!-- <h1>Documentation</h1> -->
 
     <p>
         Deciding meeting time across time zones can be a
