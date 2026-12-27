@@ -61,7 +61,7 @@
                 :value="startMinute"
                 @input="emitStartMinute"
             />
-            <!-- <small>Used for all 24 hourly slots (default: 0).</small> -->
+            <small>Used for all 24 hourly slots (default: 0).</small>
         </div>
 
         <div>

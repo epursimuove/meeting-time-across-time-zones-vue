@@ -14,7 +14,7 @@
         time zone. When hovering over the cells in the decision table, the corresponding column is
         marked and the values in the summary table are updated accordingly. By clicking on a cell,
         the column is locked and the summary table will show the selected values. The hovering
-        effect will be disabled until you click on another cell.
+        effect will be disabled until you click on the locked column to unlock.
     </p>
 
     <p>
@@ -175,10 +175,9 @@
     </p>
 
     <p>
-        The copy buttons are enabled when a time slot is selected/locked. The copy buttons will be
-        disabled when no time slot is selected. You can unlock a time slot by clicking on the
-        selected column again (which enables dynamic updates from hovering), or by clicking on
-        another column.
+        The copy buttons are only enabled when a time slot is selected/locked. You can unlock a time
+        slot by clicking on the selected column again (which enables dynamic updates from hovering),
+        or by clicking (and locking) on another column.
     </p>
 
     <h3>Copy UTC time</h3>
@@ -219,6 +218,14 @@
     <p>
         When <em>daylight saving time</em> (DST) is currently used for a time zone, it is indicated
         with a "&starf;" symbol.
+    </p>
+
+    <p class="note">
+        Note: When two locations are using daylight saving time, it does not necessarily mean that
+        they are using it at the same time. You have to be aware that the time difference can be
+        <a href="https://anders.nemonisimors.com/timeZones#time-difference-between-two-places"
+            >more or less than expected</a
+        >, even if the two locations are in the same country.
     </p>
 
     <h3>DST switches</h3>
@@ -337,8 +344,9 @@
             >Book a meeting across time zones</a
         >. Since <em>Temporal</em> was not released in July 2021,
         <a href="https://moment.github.io/luxon">Luxon</a> (currently version <var>3.7.2</var>) is
-        used instead to handle the otherwise error-prone datetime calculations. When Temporal is
-        released, the underlying code may be refactored.
+        used instead to handle the otherwise error-prone datetime calculations. Now that Temporal is
+        officially released, the underlying code may be refactored to remove the dependency on
+        Luxon.
     </p>
 
     <p>
@@ -355,20 +363,20 @@
 
     <ul>
         <li>Version <var>1.7.0</var>, released 2026-12-25.</li>
-        <li>Version <var>1.6.3</var>, released 2026-05-10.</li>
-        <li>Version <var>1.6.2</var>, released 2025-11-23.</li>
-        <li>Version <var>1.6.1</var>, released 2025-08-20.</li>
+        <!-- <li>Version <var>1.6.3</var>, released 2026-05-10.</li> -->
+        <!-- <li>Version <var>1.6.2</var>, released 2025-11-23.</li> -->
+        <!-- <li>Version <var>1.6.1</var>, released 2025-08-20.</li> -->
         <li>Version <var>1.6.0</var>, released 2025-08-19.</li>
         <li>Version <var>1.5.0</var>, released 2025-08-18.</li>
         <li>Version <var>1.4.0</var>, released 2025-06-05.</li>
         <li>Version <var>1.3.0</var>, released 2025-02-07.</li>
-        <li>Version <var>1.2.7</var>, released 2025-02-07.</li>
-        <li>Version <var>1.2.6</var>, released 2024-10-05.</li>
-        <li>Version <var>1.2.5</var>, released 2024-07-07.</li>
-        <li>Version <var>1.2.4</var>, released 2024-06-16.</li>
-        <li>Version <var>1.2.3</var>, released 2024-03-17.</li>
-        <li>Version <var>1.2.2</var>, released 2023-07-22.</li>
-        <li>Version <var>1.2.1</var>, released 2023-01-24.</li>
+        <!-- <li>Version <var>1.2.7</var>, released 2025-02-07.</li> -->
+        <!-- <li>Version <var>1.2.6</var>, released 2024-10-05.</li> -->
+        <!-- <li>Version <var>1.2.5</var>, released 2024-07-07.</li> -->
+        <!-- <li>Version <var>1.2.4</var>, released 2024-06-16.</li> -->
+        <!-- <li>Version <var>1.2.3</var>, released 2024-03-17.</li> -->
+        <!-- <li>Version <var>1.2.2</var>, released 2023-07-22.</li> -->
+        <!-- <li>Version <var>1.2.1</var>, released 2023-01-24.</li> -->
         <li>Version <var>1.2.0</var>, released 2022-06-19.</li>
         <!--    <li>-->
         <!--      Version <var>1.1.6</var>, released 2022-02-12.-->
@@ -417,6 +425,12 @@
                     <a
                         href="https://anders.nemonisimors.com/timeZones#times-and-dates-in-the-future"
                         >Times and dates in the future</a
+                    >
+                </li>
+                <li>
+                    <a
+                        href="https://anders.nemonisimors.com/timeZones#time-difference-between-two-places"
+                        >Time difference between two places</a
                     >
                 </li>
             </ul>
