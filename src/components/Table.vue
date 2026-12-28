@@ -28,7 +28,11 @@
                             {{ index + 1 }}
                         </td>
 
-                        <TableHeader :timeZone="timeZone" />
+                        <TableHeader
+                            :timeZone="timeZone"
+                            :currentLocalTimeZoneIdentifier="currentLocalTimeZoneIdentifier"
+                            @use-local-time-zone="handleUseLocalTimeZone"
+                        />
 
                         <!--        <td>{{ timeZone.startTimeForCurrentTimeZone.offset }}</td>-->
                         <!--        <td>{{ timeZone.startTimeForCurrentTimeZone.hour }}</td>-->
@@ -70,7 +74,7 @@ const props = defineProps({
     currentLocalTimeZoneIdentifier: String,
 });
 
-const emit = defineEmits(["hoveredColumn", "lockedColumn"]);
+const emit = defineEmits(["hoveredColumn", "lockedColumn", "useLocalTimeZone"]);
 
 const hovering = ref(buildMap(props.timeZones));
 // const hovering = computed(() => buildMap(props.timeZones));
@@ -149,6 +153,10 @@ const setHoveringValuesForColumn = (column, value) => {
         columns[column] = value;
     }
 };
+
+function handleUseLocalTimeZone(timeZoneIdentifier) {
+    emit("useLocalTimeZone", timeZoneIdentifier);
+}
 </script>
 
 <style scoped>

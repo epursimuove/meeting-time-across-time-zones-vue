@@ -43,6 +43,7 @@
             :startTime="startTime"
             @hovered-column="handleHoveredColumn"
             @locked-column="handleLockedColumn"
+            @use-local-time-zone="handleUseLocalTimeZone"
         />
 
         <InformationBar
@@ -259,6 +260,15 @@ function handleHoveredColumn(columnIndex) {
 
 function handleLockedColumn(columnIndex) {
     lockedColumnIndex.value = columnIndex;
+}
+
+function handleUseLocalTimeZone(timeZoneIdentifier) {
+    if (timeZoneIdentifier === localTimeZoneIdentifier.value) {
+        return;
+    }
+
+    lockedColumnIndex.value = null;
+    localTimeZoneIdentifier.value = timeZoneIdentifier;
 }
 </script>
 
