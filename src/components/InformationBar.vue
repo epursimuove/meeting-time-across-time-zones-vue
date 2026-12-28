@@ -1,26 +1,30 @@
 <template>
     <h2>Convenience indicator</h2>
 
-    <div id="information-bar">
+    <p v-if="timeZones.length === 0">Select at least one time zone to calculate convenience.</p>
+
+    <template v-else>
+        <div id="information-bar">
+            <div
+                v-for="(part, index) in parts"
+                :key="index"
+                :style="`flex: ${part.count};`"
+                :class="part.css"
+            ></div>
+        </div>
+
         <div
-            v-for="(part, index) in parts"
-            :key="index"
-            :style="`flex: ${part.count};`"
-            :class="part.css"
-        ></div>
-    </div>
+            class="weighted-indicator"
+            :class="{ optimal: weightedIndicator === weightedIndicatorPotentialMaximum }"
+        >
+            {{ weightedIndicator.toString().padStart(3) }}%
+        </div>
 
-    <div
-        class="weighted-indicator"
-        :class="{ optimal: weightedIndicator === weightedIndicatorPotentialMaximum }"
-    >
-        {{ weightedIndicator.toString().padStart(3) }}%
-    </div>
-
-    <div class="potential-maximum">
-        {{ weightedIndicatorPotentialMaximum.toString().padStart(3) }}%
-        <small>(potential maximum)</small>
-    </div>
+        <div class="potential-maximum">
+            {{ weightedIndicatorPotentialMaximum.toString().padStart(3) }}%
+            <small>(potential maximum)</small>
+        </div>
+    </template>
 </template>
 
 <script setup>
@@ -54,6 +58,10 @@ const weightedIndicator = computed(() => {
 
 const calculatedWeightedIndicator = ([good, okay, bad, reallyBad]) => {
     const perfectValue = props.timeZones.length * 4;
+
+    if (perfectValue === 0) {
+        return 0;
+    }
 
     const weightedValue = good.count * 4 + okay.count * 2 + bad.count * 1 + reallyBad.count * 0;
 

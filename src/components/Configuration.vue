@@ -43,6 +43,10 @@
                     </option>
                 </optgroup>
             </select>
+
+            <button type="button" class="clear-time-zones-button" @click="keepLocalTimeZoneOnly">
+                Keep local only
+            </button>
         </div>
 
         <div>
@@ -126,6 +130,15 @@ const additionalTimeZoneIdentifiersWrapper = computed({
     },
 });
 
+const keepLocalTimeZoneOnly = () => {
+    const localTimeZone = props.localTimeZoneIdentifier;
+
+    emit(
+        "update:additionalTimeZoneIdentifiers",
+        localTimeZone && localTimeZone !== "UTC" ? [localTimeZone] : [],
+    );
+};
+
 const emitLocalDate = (event) => {
     const newLocalDate = event.target.value;
 
@@ -183,6 +196,29 @@ form div {
 
 label {
     font-weight: bold;
+}
+
+.clear-time-zones-button {
+    align-self: flex-start;
+    margin-block-start: 0.5rem;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.35rem;
+    background: white;
+    color: #475569;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+
+    &:hover {
+        background: #f1f5f9;
+        border-color: #94a3b8;
+    }
+
+    &:focus-visible {
+        outline: 3px solid rgba(37, 99, 235, 0.35);
+        outline-offset: 2px;
+    }
 }
 
 @media screen and (min-width: 700px) {

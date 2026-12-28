@@ -153,7 +153,7 @@ const setHoveringValuesForColumn = (column, value) => {
 
 <style scoped>
 .meeting-time-across-time-zones {
-    font-size: 0.8em;
+    font-size: 0.8rem;
 }
 
 .decision-table {
@@ -169,7 +169,7 @@ const setHoveringValuesForColumn = (column, value) => {
 
 .current-local-date-info {
     font-family: Courier, monospace;
-    font-size: 1em;
+    font-size: 1.2rem;
 }
 
 .row-number {
@@ -183,7 +183,7 @@ const setHoveringValuesForColumn = (column, value) => {
     padding: 0 0.25rem;
     text-align: center;
     color: #aaa;
-    font-size: 0.8em;
+    font-size: 0.8rem;
     background-color: white;
 }
 
@@ -210,7 +210,7 @@ const setHoveringValuesForColumn = (column, value) => {
     }
 
     .current-local-date-info {
-        font-size: 1.2em;
+        font-size: 1.2rem;
         font-weight: bold;
     }
 }
