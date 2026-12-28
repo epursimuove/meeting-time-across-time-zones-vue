@@ -142,7 +142,7 @@ dd {
 @media screen and (min-width: 700px) {
     body {
         margin: 0 1em;
-        max-width: 1400px;
+        max-width: 1500px;
     }
 
     p,

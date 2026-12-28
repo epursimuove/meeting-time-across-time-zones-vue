@@ -35,20 +35,22 @@
         <a :href="convenienceLink"> Convenience link </a>
     </p>
 
-    <Table
-        :timeZones="actualTimeZones"
-        :currentLocalDate="localDate"
-        :currentLocalTimeZoneIdentifier="localTimeZoneIdentifier"
-        :startTime="startTime"
-        @hovered-column="handleHoveredColumn"
-        @locked-column="handleLockedColumn"
-    />
+    <div class="table-and-indicator">
+        <Table
+            :timeZones="actualTimeZones"
+            :currentLocalDate="localDate"
+            :currentLocalTimeZoneIdentifier="localTimeZoneIdentifier"
+            :startTime="startTime"
+            @hovered-column="handleHoveredColumn"
+            @locked-column="handleLockedColumn"
+        />
 
-    <InformationBar
-        :time-zones="actualTimeZones"
-        :startTime="startTime"
-        :columnIndex="hoveredColumnIndex"
-    />
+        <InformationBar
+            :time-zones="actualTimeZones"
+            :startTime="startTime"
+            :columnIndex="hoveredColumnIndex"
+        />
+    </div>
 
     <Summary
         :timeZones="actualTimeZones"
@@ -292,6 +294,11 @@ small {
     &[open] > summary {
         margin-bottom: 1rem;
     }
+}
+
+.table-and-indicator {
+    width: fit-content;
+    max-width: 100%;
 }
 
 @media screen and (min-width: 800px) {
