@@ -30,6 +30,21 @@
     </p>
 
     <p>
+        Clicking a time zone identifier in the decision table will set that time zone as the local
+        time zone. The decision table will be updated accordingly.
+    </p>
+
+    <p>
+        The <em>Keep local only</em> button will remove all additional time zones except the
+        selected local time zone.
+    </p>
+
+    <p>
+        The <a href="https://anders.nemonisimors.com/currentTime">UTC</a> row can be hidden, by
+        toggling the <em>Include UTC</em> checkbox.
+    </p>
+
+    <p>
         There are a total of {{ timeZoneAreaLocationIdentifiers.length }} time zone identifiers that
         you can choose from.
     </p>
@@ -43,13 +58,13 @@
 -->
 
     <p>
-        The <a href="https://anders.nemonisimors.com/currentTime">UTC</a> row can be hidden, by
-        toggling the <em>Include UTC</em> checkbox.
+        The default is to show the local date for <em>tomorrow</em> in <em>your</em> local time
+        zone.
     </p>
 
     <p>
-        The default is to show the local date for <em>tomorrow</em> in <em>your</em> local time
-        zone.
+        The convenience indicator and the summary table are hidden until you hover over a time slot
+        in the decision table, or click on a time slot to lock it.
     </p>
 
     <h2>Start minute</h2>
@@ -336,7 +351,7 @@
     <p>The <em>NNM Meeting time across time zones</em> tool was originally created in July 2021.</p>
 
     <p>
-        Ideas came from the upcoming
+        The ideas came from the
         <a href="https://tc39.es/proposal-temporal/docs/">Temporal</a> proposal and especially the
         section
         <a
@@ -344,9 +359,9 @@
             >Book a meeting across time zones</a
         >. Since <em>Temporal</em> was not released in July 2021,
         <a href="https://moment.github.io/luxon">Luxon</a> (currently version <var>3.7.2</var>) is
-        used instead to handle the otherwise error-prone datetime calculations. Now that Temporal is
-        officially released, the underlying code may be refactored to remove the dependency on
-        Luxon.
+        used instead to handle the otherwise error-prone date and time calculations. Now that
+        Temporal is officially released, the underlying code may be refactored to remove the
+        dependency on Luxon.
     </p>
 
     <p>
@@ -362,7 +377,7 @@
     <h3>Changelog</h3>
 
     <ul>
-        <li>Version <var>1.7.0</var>, released 2026-12-25.</li>
+        <li>Version <var>1.7.0</var>, released 2026-12-29.</li>
         <!-- <li>Version <var>1.6.3</var>, released 2026-05-10.</li> -->
         <!-- <li>Version <var>1.6.2</var>, released 2025-11-23.</li> -->
         <!-- <li>Version <var>1.6.1</var>, released 2025-08-20.</li> -->

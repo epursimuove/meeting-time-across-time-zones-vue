@@ -177,7 +177,7 @@ function handleUseLocalTimeZone(timeZoneIdentifier) {
 
 .current-local-date-info {
     font-family: Courier, monospace;
-    font-size: 1.2rem;
+    font-size: 0.85rem;
 }
 
 .row-number {
