@@ -47,13 +47,19 @@
         />
 
         <InformationBar
+            v-if="hoveredColumnIndex !== null || lockedColumnIndex !== null"
             :time-zones="actualTimeZones"
             :startTime="startTime"
             :columnIndex="hoveredColumnIndex"
         />
+
+        <p v-else class="selection-hint">
+            Hover over a time slot to preview it, or click a slot to lock it.
+        </p>
     </div>
 
     <Summary
+        v-if="hoveredColumnIndex !== null || lockedColumnIndex !== null"
         :timeZones="actualTimeZones"
         :currentLocalTimeZoneIdentifier="localTimeZoneIdentifier"
         :startTime="startTime"
@@ -149,7 +155,7 @@ const actualTimeZones = computed(() =>
 // const allTimeZonesExceptUtc = computed(() => allTimeZones.value
 //     .filter(({id}) => id !== "UTC"));
 
-const hoveredColumnIndex = ref(0);
+const hoveredColumnIndex = ref(null);
 
 const lockedColumnIndex = ref(null);
 
@@ -309,6 +315,14 @@ small {
 .table-and-indicator {
     width: fit-content;
     max-width: 100%;
+}
+
+.selection-hint {
+    margin: 1.5rem 0;
+    color: #999;
+    &::before {
+        content: "💡 ";
+    }
 }
 
 @media screen and (min-width: 800px) {
